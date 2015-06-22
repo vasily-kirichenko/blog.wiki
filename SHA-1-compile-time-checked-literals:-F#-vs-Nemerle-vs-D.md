@@ -1,3 +1,1 @@
-```fsharp
-let x = foo()
-```
+## F#
