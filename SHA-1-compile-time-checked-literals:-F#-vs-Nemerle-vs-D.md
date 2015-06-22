@@ -87,7 +87,8 @@ VS integration shows error "unbound name `sha1'" for all strings - valid and inv
 ```d
 template sha1(string hexStr) {
 	static if (hexStr.length != 40)
-		static assert (0, "Hex string should be of length 40, but it's length is " ~ to!string(hexStr.length) ~ ".");
+		static assert (0, "Hex string should be of length 40, but it's length is " 
+                                  ~ to!string(hexStr.length) ~ ".");
 	enum sha1 = 
 		hexStr
 		.chunks(2)
