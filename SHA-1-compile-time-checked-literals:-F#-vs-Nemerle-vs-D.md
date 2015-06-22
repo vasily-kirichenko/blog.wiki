@@ -1,0 +1,3 @@
+```fsharp
+let x = foo()
+```
