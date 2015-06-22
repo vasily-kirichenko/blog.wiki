@@ -84,7 +84,21 @@ VS integration shows error "unbound name `sha1'" for all strings - valid and inv
 
 ## D
 
-// TODO 
+```d
+template sha1(string hexStr) {
+	static if (hexStr.length != 40)
+		static assert (0, "Hex string should be of length 40, but it's length is " ~ to!string(hexStr.length) ~ ".");
+	enum sha1 = 
+		hexStr
+		.chunks(2)
+		.map!(twoDigits => twoDigits.parse!ubyte(16))
+		.array();
+}
+
+unittest {
+	auto x = sha1!"0102030405060708090A0B0C0D0E0F1012131415"; // immutable(ubyte)[]
+}
+```
 
 ## Compilation performance
 
