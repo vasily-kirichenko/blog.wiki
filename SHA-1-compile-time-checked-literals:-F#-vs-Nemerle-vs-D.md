@@ -94,10 +94,10 @@ template sha1(string hexStr) {
 		.map!(twoDigits => twoDigits.parse!ubyte(16))
 		.array();
 }
-
-unittest {
-	auto x = sha1!"0102030405060708090A0B0C0D0E0F1012131415"; // immutable(ubyte)[]
-}
+```
+Usage:
+```d
+auto x = sha1!"0102030405060708090A0B0C0D0E0F1012131415"; // immutable(ubyte)[]
 ```
 Yes, that's it. Beautiful. Note that the template is defined in the same file as its usage. Contrast this with F# and Nemerle where you have to place your Type Provider / macros into a dedicated assembly.
 
